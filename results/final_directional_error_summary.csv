@@ -1,0 +1,5 @@
+Actual_Genre,Predicted_Genre,Classification_Outcome,Observations,Mean_Confidence,Median_Confidence,Dataset_Share_Pct,Within_Genre_Share_Pct
+"Mystery, Thriller & Crime","Mystery, Thriller & Crime",Correct Mystery,5698,0.805979160042964,0.8354372068712562,24.1409990255476,77.31343283582089
+"Mystery, Thriller & Crime",Romance,Mystery to Romance,1672,0.6758957125451946,0.6577226405892871,7.083845273905859,22.686567164179106
+Romance,"Mystery, Thriller & Crime",Romance to Mystery,3289,0.6669974789127592,0.6465127389854907,13.934669321696395,20.261196328466703
+Romance,Romance,Correct Romance,12944,0.8122772115947374,0.8418961178026713,54.840486378850144,79.73880367153329

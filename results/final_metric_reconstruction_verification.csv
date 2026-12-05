@@ -1,0 +1,7 @@
+Metric,Reported_Value,Reconstructed_Value,Absolute_Difference,Tolerance,Verification_Status
+Held-Out Observations,23603.0,23603.0,0.0,0.0,PASS
+Correct Classifications,18642.0,18642.0,0.0,0.0,PASS
+Incorrect Classifications,4961.0,4961.0,0.0,0.0,PASS
+Held-Out Accuracy,0.789815,0.7898148540439774,1.4595602260136786e-07,1e-06,PASS
+Held-Out Macro F1,0.767945,0.7679445945599215,4.054400785102885e-07,1e-06,PASS
+Overall Error Rate,0.210185,0.21018514595602256,1.459560225458567e-07,1e-06,PASS

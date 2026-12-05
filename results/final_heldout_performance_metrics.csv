@@ -1,0 +1,2 @@
+Model,Evaluation_Set,Observations,Accuracy,Balanced_Accuracy,Macro_Precision,Macro_Recall,Macro_F1,Weighted_F1,ROC_AUC,Average_Precision
+Hybrid Logistic Regression,Independent Held-Out Test,23603,0.7898148540439774,0.785261182536771,0.7598158722119386,0.785261182536771,0.7679445945599215,0.7946953687535716,0.8737704180831365,0.7804020066429694

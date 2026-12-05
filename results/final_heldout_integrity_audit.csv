@@ -1,0 +1,15 @@
+Integrity_Check,Observed_Value,Status
+Held-out observation count,23603,PASS
+Total input columns,46,PASS
+Lexical input columns,1,PASS
+Structural input columns,45,PASS
+Structural feature mismatches,0,PASS
+Missing feature values,0,PASS
+Non-finite structural values,0,PASS
+Training/testing title overlap,0,PASS
+Training/testing book ID overlap,0,PASS
+Prohibited predictors,0,PASS
+Missing target labels,0,PASS
+Feature schema consistency,Exact match,PASS
+Observation ordering,Verified,PASS
+Model artifact integrity,Unchanged,PASS

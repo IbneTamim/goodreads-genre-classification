@@ -1,0 +1,11 @@
+Actual_Genre,Linguistic_Category,Total_Observations,Correct_Classifications,Incorrect_Classifications,Mean_Confidence,Error_Rate_Pct
+"Mystery, Thriller & Crime",Cross-Genre Vocabulary,48,30,18,0.814105004478312,37.5
+"Mystery, Thriller & Crime",Opposing Genre Vocabulary,101,24,77,0.7846671353245326,76.23762376237623
+"Mystery, Thriller & Crime",Genre-Consistent Vocabulary,2055,1881,174,0.8798205551306918,8.467153284671532
+"Mystery, Thriller & Crime",Short / Potentially Ambiguous Title,1326,1005,321,0.7080992614200862,24.20814479638009
+"Mystery, Thriller & Crime",Implicit / Unrecognized Genre Signals,3840,2758,1082,0.7440801049429772,28.177083333333332
+Romance,Cross-Genre Vocabulary,23,19,4,0.8045238229678848,17.391304347826086
+Romance,Opposing Genre Vocabulary,260,108,152,0.7612234401911716,58.46153846153846
+Romance,Genre-Consistent Vocabulary,2623,2532,91,0.8930682673954424,3.4693099504384293
+Romance,Short / Potentially Ambiguous Title,2587,1597,990,0.7160930853760556,38.268264398917665
+Romance,Implicit / Unrecognized Genre Signals,10740,8688,2052,0.7724765284359663,19.106145251396647

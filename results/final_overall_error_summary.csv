@@ -1,0 +1,6 @@
+Metric,Value
+Total held-out observations,23603.0
+Correct classifications,18642.0
+Incorrect classifications,4961.0
+Accuracy (%),78.98148540439774
+Overall error rate (%),21.01851459560225

@@ -1,0 +1,8 @@
+Metric,Value
+Brier Score,0.14180060065945843
+Log Loss,0.4363555632432887
+Expected Calibration Error,0.013405177928733872
+Maximum Calibration Error,0.026481687721236935
+Mean Prediction Confidence,0.7808514943154141
+Empirical Accuracy,0.7898148540439774
+Overall Confidence Minus Accuracy,-0.008963359728563325
