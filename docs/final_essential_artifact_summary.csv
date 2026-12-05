@@ -1,0 +1,7 @@
+Artifact_Category,Required_Artifacts,Verified_Artifacts,Missing_or_Empty,Completion_Pct
+Error Analysis,9,9,0,100.0
+Error Analysis Visualizations,6,6,0,100.0
+Final Held-Out Evaluation,8,8,0,100.0
+Model Development,5,5,0,100.0
+Original Datasets,2,2,0,100.0
+Reproducibility Documentation,3,3,0,100.0

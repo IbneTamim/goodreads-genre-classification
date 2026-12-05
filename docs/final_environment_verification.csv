@@ -1,0 +1,6 @@
+Artifact,Size_Bytes,Verification_Status
+requirements.txt,317,PASS
+results/full_environment_snapshot.txt,12679,PASS
+results/final_computational_environment.csv,282,PASS
+results/final_dependency_versions.csv,579,PASS
+results/final_computational_environment.json,334,PASS

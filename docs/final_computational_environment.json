@@ -1,0 +1,10 @@
+{
+    "Python_Version": "3.13.18",
+    "Python_Implementation": "CPython",
+    "Operating_System": "Linux",
+    "Operating_System_Release": "6.6.159+",
+    "Machine_Architecture": "x86_64",
+    "Logical_CPU_Count": 2,
+    "Execution_Environment": "Google Colab",
+    "Documentation_Timestamp_UTC": "2026-12-05T17:12:29.431976+00:00"
+}

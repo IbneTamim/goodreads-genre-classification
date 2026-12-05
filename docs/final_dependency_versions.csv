@@ -1,0 +1,11 @@
+Package,Installed_Version,Purpose,Status
+numpy,2.4.6,Numerical computation,AVAILABLE
+pandas,2.2.3,Data manipulation and analysis,AVAILABLE
+scipy,1.16.3,Scientific computation and statistical analysis,AVAILABLE
+scikit-learn,1.6.1,Machine learning and model evaluation,AVAILABLE
+matplotlib,3.10.0,Statistical visualization,AVAILABLE
+seaborn,0.13.2,Exploratory visualization,AVAILABLE
+joblib,1.6.0,Model serialization,AVAILABLE
+requests,2.32.4,Dataset retrieval,AVAILABLE
+tqdm,4.67.3,Computational progress tracking,AVAILABLE
+ipython,7.34.0,Interactive notebook execution,AVAILABLE
