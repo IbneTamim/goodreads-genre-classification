@@ -1,3 +1,34 @@
+# What’s in a Name? Book Titles, Genre, and Goodreads Engagement
+
+**Ibne Tamim and Nicole Zhang**  
+NYU CSCI-UA 381, Programming Tools for the Data Scientist, Fall 2026
+
+We use UC San Diego’s Goodreads Book Graph to study how book titles differ between Romance and Mystery, Thriller & Crime, and whether titles improve predictions of rating count beyond basic book metadata. We also summarize average star ratings separately from rating counts.
+
+## Results from the combined notebook
+
+| Analysis | Evaluation | Result |
+|---|---|---|
+| Original genre classification | 23,603 test works from the 117,728-work cohort, grouped by normalized title | **78.98% accuracy**, **76.79% macro F1** |
+| Stricter genre holdout | 4,918 test works from a separate balanced cohort of 40,000, with zero overlap in recorded authors, series, or normalized titles | **75.15% accuracy**, **75.13% macro F1** |
+| Rating-count prediction | Metadata-only and metadata-plus-title models evaluated on the same 4,918 works | Log-scale MAE fell from **1.3744 to 1.3386**, a paired improvement of **0.0358** with a 95% group-bootstrap interval of **[0.0217, 0.0506]** |
+| Average star ratings | Original-cohort works with at least 20 ratings | Mean ratings were **3.836** for Romance and **3.826** for Mystery, Thriller & Crime. The grouped analysis also checked 10- and 50-rating thresholds. |
+
+The two classification experiments use different cohorts and model settings, so their score difference cannot isolate the effect of grouping. The rating-count model predicts engagement in a historical Goodreads snapshot. Its results do not establish a causal effect of changing a title.
+
+## Data and reproduction
+
+The combined notebook uses a fixed seed of **42**. Its download cells fetch the [Romance metadata](https://mcauleylab.ucsd.edu/public_datasets/gdrive/goodreads/byGenre/goodreads_books_romance.json.gz) and [Mystery, Thriller & Crime metadata](https://mcauleylab.ucsd.edu/public_datasets/gdrive/goodreads/byGenre/goodreads_books_mystery_thriller_crime.json.gz) into `goodreads_data/`. To reproduce the combined run, open the updated notebook in a fresh CPU Colab runtime and run the main analysis in order. The archive utilities are optional. The repository’s existing requirements file documents the original genre analysis environment.
+
+## Team contributions
+
+- **Ibne Tamim** developed the original title and genre analysis, classification models, visualizations, and error analysis.
+- **Nicole Zhang** added the rating-count and average-rating analyses and the stricter author and series holdout, then integrated and checked the combined notebook.
+
+## Original genre-analysis documentation
+
+The material below describes the original title-grouped experiment and its archived artifacts. The combined-run results are summarized above.
+
 # Goodreads Title-Based Genre Classification
 
 ### A Comparative Computational Analysis of Romance and Mystery, Thriller & Crime Literature
