@@ -5,95 +5,83 @@ NYU CSCI-UA 381, Programming Tools for the Data Scientist, Fall 2026
 
 We use UC San Diego’s Goodreads Book Graph to study how book titles differ between Romance and Mystery, Thriller & Crime, and whether titles improve predictions of rating count beyond basic book metadata. We also summarize average star ratings separately from rating counts.
 
+**Final submission:** [Open the combined Part I and Part II notebook](notebooks/CSCI381_Goodreads_Final_Research_Project_Edited.ipynb)
+
+**Reference:** [Original Part I notebook](notebooks/CSCI381_Final_Project_Goodreads_Title_Analysis.ipynb) and [notebook directory guide](notebooks/README.md).
+
 ## Results from the combined notebook
 
 | Analysis | Evaluation | Result |
 |---|---|---|
 | Original genre classification | 23,603 test works from the 117,728-work cohort, grouped by normalized title | **78.98% accuracy**, **76.79% macro F1** |
 | Stricter genre holdout | 4,918 test works from a separate balanced cohort of 40,000, with zero overlap in recorded authors, series, or normalized titles | **75.15% accuracy**, **75.13% macro F1** |
-| Rating-count prediction | Metadata-only and metadata-plus-title models evaluated on the same 4,918 works | Log-scale MAE fell from **1.3744 to 1.3386**, a paired improvement of **0.0358** with a 95% group-bootstrap interval of **[0.0217, 0.0506]** |
+| Rating-count prediction | Metadata-only and metadata-plus-title models evaluated on the same 4,918 works | MAE on `log(1 + rating count)` fell from **1.3744 to 1.3386**. The paired improvement was **0.0358**, with a 95% group-bootstrap interval of **[0.0217, 0.0506]**. |
 | Average star ratings | Original-cohort works with at least 20 ratings | Mean ratings were **3.836** for Romance and **3.826** for Mystery, Thriller & Crime. The grouped analysis also checked 10- and 50-rating thresholds. |
 
-The two classification experiments use different cohorts and model settings, so their score difference cannot isolate the effect of grouping. The rating-count model predicts engagement in a historical Goodreads snapshot. Its results do not establish a causal effect of changing a title.
+The two classification experiments use different cohorts and model settings, so their score difference cannot isolate the effect of grouping. Rating counts measure engagement in a historical Goodreads snapshot. The models estimate predictive associations with title features. Estimating the causal effect of changing a title would require a different study design.
 
 ## Data and reproduction
 
-The combined notebook uses a fixed seed of **42**. Its download cells fetch the [Romance metadata](https://mcauleylab.ucsd.edu/public_datasets/gdrive/goodreads/byGenre/goodreads_books_romance.json.gz) and [Mystery, Thriller & Crime metadata](https://mcauleylab.ucsd.edu/public_datasets/gdrive/goodreads/byGenre/goodreads_books_mystery_thriller_crime.json.gz) into `goodreads_data/`. To reproduce the combined run, open the updated notebook in a fresh CPU Colab runtime and run the main analysis in order. The archive utilities are optional. The repository’s existing requirements file documents the original genre analysis environment.
+The combined notebook uses a fixed seed of **42**. Its download cells fetch the [Romance metadata](https://mcauleylab.ucsd.edu/public_datasets/gdrive/goodreads/byGenre/goodreads_books_romance.json.gz) and [Mystery, Thriller & Crime metadata](https://mcauleylab.ucsd.edu/public_datasets/gdrive/goodreads/byGenre/goodreads_books_mystery_thriller_crime.json.gz) into `goodreads_data/`. See the [data directory](data/) for dataset documentation. Keep the downloaded archives out of Git.
+
+To reproduce the combined analysis:
+
+1. Open the [final combined notebook](notebooks/CSCI381_Goodreads_Final_Research_Project_Edited.ipynb) in a fresh CPU Google Colab runtime.
+2. Run the main analysis cells in order. The first run downloads the datasets if they are missing, and the model searches can take substantial time.
+3. Leave the optional archive utilities disabled for the main run.
+4. Compare the regenerated results with the saved outputs in the notebook.
+
+The repository’s [requirements.txt](requirements.txt) documents the original genre-analysis environment. For a local run, install the dependencies with `python -m pip install -r requirements.txt` and use the setup instructions in the final notebook.
 
 ## Team contributions
 
 - **Ibne Tamim** developed the original title and genre analysis, classification models, visualizations, and error analysis.
 - **Nicole Zhang** added the rating-count and average-rating analyses and the stricter author and series holdout, then integrated and checked the combined notebook.
 
+## Repository structure
+
+| Path | Contents |
+|---|---|
+| [`notebooks/`](notebooks/) | Final combined notebook with saved outputs, original Part I notebook, and notebook guide |
+| [`data/`](data/) | Dataset and download documentation |
+| [`results/`](results/) | Statistical and evaluation summaries |
+| [`figures/`](figures/) | Research visualizations |
+| [`models/`](models/) | Model documentation. The notebook can regenerate trained models. |
+| [`docs/`](docs/) | Project documentation and supporting materials |
+| [`requirements.txt`](requirements.txt) | Python dependencies |
+
 ## Original genre-analysis documentation
 
-The material below describes the original title-grouped experiment and its archived artifacts. The combined-run results are summarized above.
+The sections below describe the original Part I experiment grouped by normalized title. The combined-run results appear above. Historical calibration scores, artifact verification counts, and the model checksum refer to the original run and its research archive.
 
-# Goodreads Title-Based Genre Classification
-
-### A Comparative Computational Analysis of Romance and Mystery, Thriller & Crime Literature
-
-**New York University | Fall 2026**
-
-**Authors:** Ibne Tamim & Nichole
-
----
-
-## Project Overview
+### Project overview
 
 Can the literary genre of a book be predicted using only its title?
 
-This project investigates the extent to which literary titles encode
-genre-specific linguistic and structural information. Using Goodreads
-book metadata, we develop a comprehensive computational framework for
-distinguishing Romance literature from Mystery, Thriller & Crime.
+This part of the project investigates the extent to which titles encode genre-specific linguistic and structural information. Using Goodreads book metadata, we distinguish Romance from Mystery, Thriller & Crime. The classifier uses title-derived features. The work covers natural language processing, statistical analysis, supervised machine learning, model interpretability, probability calibration, and qualitative linguistic error analysis.
 
-Rather than relying on book descriptions, reviews, author identities,
-or full-text content, the predictive framework focuses exclusively on
-information derived from book titles.
+### Research objectives
 
-The research integrates natural language processing, statistical
-analysis, supervised machine learning, model interpretability,
-probability calibration, and qualitative linguistic error analysis.
-
-## Research Objectives
-
-1. Identify statistically meaningful differences in title composition
-   across literary genres.
+1. Identify statistically meaningful differences in title composition across genres.
 2. Examine genre-specific vocabulary and linguistic patterns.
 3. Evaluate the predictive contribution of structural title features.
 4. Compare lexical, structural, and hybrid classification approaches.
-5. Develop and evaluate a genre classification model using an
-   independent held-out dataset.
-6. Investigate model uncertainty, interpretability, and systematic
-   classification errors.
+5. Develop and evaluate a genre classifier on held-out data.
+6. Investigate model uncertainty, interpretability, and systematic classification errors.
 
-## Dataset
+### Dataset
 
-The research uses Goodreads book metadata associated with the
-UCSD Book Graph dataset collection.
+The genre classification analysis uses metadata from the [UCSD Goodreads Book Graph](https://cseweb.ucsd.edu/~jmcauley/datasets/goodreads.html).
 
-| Dataset Partition | Observations |
+| Dataset partition | Observations |
 |---|---:|
-| Training and Model Development | 94,125 |
-| Independent Held-Out Testing | 23,603 |
-| Total | 117,728 |
+| Training and model development | 94,125 |
+| Held-out testing | 23,603 |
+| **Total** | **117,728** |
 
-The two classification categories are:
+The two classification categories are Romance and Mystery, Thriller & Crime. We grouped normalized titles and used stratified, group-aware partitioning to reduce duplicate-title leakage and preserve class representation. See the [dataset documentation](data/README.md) for more information.
 
-- Romance
-- Mystery, Thriller & Crime
-
-Normalized-title grouping and stratified group-aware partitioning
-were employed to reduce duplicate-title leakage and preserve
-class representation.
-
-Original compressed datasets are excluded from the repository.
-Additional information is available in [Dataset Documentation](data/README.md).
-
-## Methodological Framework
-
-The analytical workflow consists of:
+### Methodological framework
 
 1. Dataset acquisition and preprocessing
 2. Missing-value and duplicate-title analysis
@@ -107,319 +95,169 @@ The analytical workflow consists of:
 10. TF-IDF lexical classification
 11. Hybrid feature integration
 12. Hyperparameter optimization
-13. Independent held-out evaluation
+13. Held-out evaluation
 14. Model interpretability
 15. Probability calibration
 16. Qualitative linguistic error analysis
-17. Computational integrity verification
+17. Computational integrity verification for the original research archive
 
-## Feature Engineering
+### Feature engineering
 
-### Structural Features
+#### Structural features
 
-The structural representation contains 45 engineered features
-distributed across four feature families:
+The structural representation contains 45 engineered features across four families.
 
-| Feature Family | Number of Features |
+| Feature family | Features |
 |---|---:|
-| Length and Complexity | 10 |
-| Orthographic Characteristics | 7 |
-| Punctuation Characteristics | 15 |
-| Formatting Characteristics | 13 |
-| Total | 45 |
+| Length and complexity | 10 |
+| Orthographic characteristics | 7 |
+| Punctuation characteristics | 15 |
+| Formatting characteristics | 13 |
+| **Total** | **45** |
 
-### Lexical Features
+#### Lexical features
 
-Lexical representations were constructed using TF-IDF
-vectorization and multiple n-gram configurations:
+We built TF-IDF representations with three n-gram configurations:
 
 - Unigrams
 - Unigrams and bigrams
 - Unigrams, bigrams, and trigrams
 
-### Hybrid Representation
+#### Hybrid representation
 
-The hybrid framework integrates structural title characteristics
-with TF-IDF lexical representations, enabling the classification
-model to capture complementary linguistic signals.
+The hybrid representation combines structural title characteristics with TF-IDF vocabulary features.
 
-## Machine Learning Approaches
+### Machine learning approaches
 
-The comparative modeling framework includes:
+We evaluated dummy baselines, Logistic Regression, Random Forest, Histogram-based Gradient Boosting, Complement Naive Bayes, and Hybrid Logistic Regression. Model development used stratified, group-aware five-fold cross-validation with macro F1 as the primary comparison metric.
 
-- Dummy baseline classifiers
-- Logistic Regression
-- Random Forest
-- Histogram-based Gradient Boosting
-- Complement Naive Bayes
-- Hybrid Logistic Regression
+### Comparative model performance
 
-Model development employed stratified group-aware five-fold
-cross-validation, with macro F1-score serving as the primary
-comparative evaluation metric.
-
-## Comparative Model Performance
-
-| Model Representation | Best Cross-Validation Macro F1 |
+| Model representation | Best cross-validation macro F1 |
 |---|---:|
 | Baseline | 0.5002 |
 | Structural | 0.6180 |
 | Lexical | 0.7583 |
 | Hybrid | 0.7665 |
 
-These results demonstrate the substantial predictive contribution
-of lexical information and the additional improvement associated
-with integrating structural characteristics.
+Vocabulary produced the largest gain over title structure alone. Adding structure to vocabulary produced a smaller additional gain.
 
-## Final Selected Model
+### Final selected model
 
 **Hybrid Logistic Regression**
 
-The selected model combines lexical and structural representations
-and was evaluated using an independent held-out dataset.
+The selected model combines lexical and structural features. We evaluated it on the original 23,603-work holdout.
 
-### Held-Out Performance
+#### Held-out performance
 
-| Evaluation Metric | Result |
+| Metric | Original run |
 |---|---:|
-| Held-Out Observations | 23,603 |
+| Held-out observations | 23,603 |
 | Accuracy | 78.98% |
-| Balanced Accuracy | 78.53% |
-| Macro F1-score | 0.767945 |
-| Correct Classifications | 18,642 |
-| Incorrect Classifications | 4,961 |
-| Overall Error Rate | 21.02% |
-| Brier Score | 0.141801 |
-| Log Loss | 0.436356 |
-| Expected Calibration Error | 0.013405 |
+| Balanced accuracy | 78.53% |
+| Macro F1 | 0.767945 |
+| Correct classifications | 18,642 |
+| Incorrect classifications | 4,961 |
+| Overall error rate | 21.02% |
+| Brier score | 0.141801 |
+| Log loss | 0.436356 |
+| Expected calibration error | 0.013405 |
 
-### Genre-Specific Performance
+#### Genre-specific performance
 
 | Genre | Observations | Correct | Accuracy |
 |---|---:|---:|---:|
 | Romance | 16,233 | 12,944 | 79.74% |
 | Mystery, Thriller & Crime | 7,370 | 5,698 | 77.31% |
 
-Detailed evaluation results are available in the
-[Results Directory](results/).
+See the [results directory](results/) for detailed evaluation outputs.
 
-## Key Research Findings
+### Key research findings
 
-- Book titles contain substantial genre-specific predictive
-  information, even without access to full literary content.
+- Book titles contain enough linguistic information to help predict genre.
+- Vocabulary provided a stronger signal than structural characteristics alone. The hybrid model achieved the highest observed cross-validation score.
+- Genre-consistent vocabulary was associated with lower classification error rates. Vocabulary associated with the other genre was linked to more errors.
+- Short titles and titles without recognized genre indicators accounted for approximately 89.6% of held-out errors.
+- The classifier generally assigned higher confidence to correct predictions than to incorrect predictions.
+- Semantic ambiguity, overlapping genre conventions, and imperfect genre labels limit title-based classification.
 
-- Lexical features provide stronger predictive information than
-  structural characteristics alone.
+### Qualitative linguistic error analysis
 
-- Combining structural and lexical information produces the
-  strongest observed cross-validation performance.
+We used manually defined lexical indicators to group titles in an exploratory post-evaluation analysis.
 
-- Genre-consistent vocabulary is associated with substantially
-  lower classification error rates.
-
-- Opposing genre vocabulary creates considerable classification
-  difficulty.
-
-- Short titles and titles without recognized genre indicators
-  account for approximately 89.6% of all held-out errors.
-
-- Classification confidence is generally higher for correctly
-  classified observations than for incorrect predictions.
-
-- Literary genre classification remains constrained by semantic
-  ambiguity, overlapping genre conventions, and imperfect
-  correspondence between titles and reference genre labels.
-
-## Qualitative Linguistic Error Analysis
-
-An exploratory post-evaluation analysis categorizes titles according
-to manually defined lexical indicators.
-
-| Linguistic Category | Observations | Error Rate |
+| Linguistic category | Observations | Error rate |
 |---|---:|---:|
-| Genre-Consistent Indicators | 4,678 | 5.66% |
-| Implicit or Unrecognized Indicators | 14,580 | 21.50% |
-| Cross-Genre Indicators | 71 | 30.99% |
-| Short Titles Without Indicators | 3,913 | 33.50% |
-| Opposing Genre Indicators | 361 | 63.43% |
+| Genre-consistent indicators | 4,678 | 5.66% |
+| Implicit or unrecognized indicators | 14,580 | 21.50% |
+| Cross-genre indicators | 71 | 30.99% |
+| Short titles without indicators | 3,913 | 33.50% |
+| Opposing genre indicators | 361 | 63.43% |
 
-These categories provide descriptive insights into classification
-difficulty. Because the indicator dictionary was developed after
-held-out evaluation, the findings are exploratory rather than
-independent confirmatory evidence or direct model attribution.
+We developed the indicator dictionary after held-out evaluation. These categories summarize where the classifier had difficulty and can guide a separately designed follow-up study.
 
-### Selected Visualizations
-
-#### Linguistic Classification Error Rates
+#### Linguistic classification error rates
 
 ![Linguistic Error Rates](figures/final_linguistic_category_error_rates.png)
 
-#### Genre-Specific Linguistic Errors
+#### Genre-specific linguistic errors
 
 ![Genre-Specific Errors](figures/final_genre_specific_linguistic_errors.png)
 
-#### Prediction Confidence
+#### Prediction confidence
 
 ![Confidence Distributions](figures/final_error_confidence_distributions.png)
 
-#### Probability Calibration
+#### Probability calibration
 
 ![Reliability Diagram](figures/final_confidence_reliability_diagram.png)
 
-## Repository Structure
+### Technologies and libraries
 
-    goodreads-genre-classification/
-    |
-    |-- README.md
-    |-- requirements.txt
-    |-- .gitignore
-    |
-    |-- notebooks/
-    |   |-- Main research notebook
-    |
-    |-- data/
-    |   |-- README.md
-    |
-    |-- results/
-    |   |-- Statistical and evaluation summaries
-    |
-    |-- figures/
-    |   |-- Research visualizations
-    |
-    |-- models/
-    |   |-- final_selected_hybrid_model.joblib
-    |
-    |-- docs/
-    |   |-- Computational environment documentation
-    |   |-- Artifact integrity verification reports
-    |
-    |-- presentation/
-        |-- Final presentation materials
+- Python, Google Colaboratory, Jupyter Notebook, and GitHub
+- NumPy, pandas, SciPy, and scikit-learn
+- Matplotlib, Seaborn, and Joblib
 
-The notebook and presentation directories are included in the
-planned final repository structure.
+### Original research archive and integrity checks
 
-## Technologies and Libraries
+The original analysis used Python in Google Colab. The original research archive recorded the following verification results.
 
-- Python
-- Google Colaboratory
-- NumPy
-- pandas
-- SciPy
-- scikit-learn
-- Matplotlib
-- Seaborn
-- Joblib
-- Jupyter Notebook
-- GitHub
-
-## Reproducibility
-
-The original computational environment used Python 3.13.18
-within Google Colaboratory.
-
-Core dependency versions are recorded in requirements.txt.
-
-To attempt reproduction:
-
-1. Clone or download the repository.
-2. Create a compatible Python environment.
-3. Install the documented dependencies.
-4. Obtain the original Goodreads datasets.
-5. Follow the dataset paths and setup instructions in the notebook.
-6. Execute the analytical workflow sequentially.
-7. Compare regenerated results against the preserved evaluation
-   and integrity documentation.
-
-Dependency installation:
-
-    pip install -r requirements.txt
-
-The recorded dependency versions reflect the original environment.
-Installation and full execution in a fresh environment have not
-yet been independently verified.
-
-## Computational Integrity
-
-The completed research workflow includes:
-
-| Verification Component | Result |
+| Verification component | Original archive |
 |---|---:|
-| Original Research Artifacts Inventoried | 193 |
-| Essential Artifacts Verified | 33/33 |
-| Consolidated Integrity Checks | 8/8 |
-| Serialized Model Artifacts Verified | 4/4 |
-| Original Artifact Checksums Verified | 193/193 |
-| Core Dependencies Documented | 10/10 |
-| Files Preserved in Complete Backup | 210 |
+| Original research artifacts inventoried | 193 |
+| Essential artifacts verified | 33/33 |
+| Consolidated integrity checks | 8/8 |
+| Serialized model artifacts verified | 4/4 |
+| Original artifact checksums verified | 193/193 |
+| Core dependencies documented | 10/10 |
+| Files preserved in complete backup | 210 |
 
-All implemented final integrity checks passed.
-
-The complete research archive is preserved separately from this
-curated repository.
-
-### Final Model Checksum
-
-SHA-256:
+Historical SHA-256 checksum for the selected model:
 
     6dfcd8910f18ec031e96268baaf965664f8563b5058f17f38b22263de8ba51e5
 
-The selected model remained unchanged throughout final
-interpretation, error analysis, and integrity verification.
+The checksum identifies the model from the original archive. To regenerate a model and evaluate the combined analysis, follow the instructions in the final notebook.
 
 ## Limitations
 
-- The classification task is restricted to two literary categories.
-- Goodreads reference labels may not represent mutually exclusive
-  literary genres.
-- Titles provide limited semantic context.
-- Series names and formatting conventions may influence predictions.
-- Exploratory linguistic categories are not independent causal evidence.
-- Generalization to other literary datasets remains untested.
-- Complete end-to-end replication in a fresh environment remains
-  to be independently verified.
+- The classification task covers two Goodreads genre categories, and the reference labels can overlap in meaning.
+- Titles provide limited semantic context. Series names and formatting conventions may influence predictions.
+- The linguistic error categories are exploratory.
+- Rating counts measure platform activity. Factors such as author reputation and promotion remain unmeasured.
+- Generalization to other datasets and complete end-to-end replication in a fresh local environment remain to be independently verified.
 
-## Future Research Directions
+## Future research directions
 
-Future extensions could investigate:
-
-- Multiclass literary genre classification
-- Multilabel genre prediction
-- Transformer-based language representations
-- Cross-dataset generalization
-- Title and book-description feature integration
-- Temporal changes in literary naming conventions
-- Improved semantic analysis of ambiguous titles
+- Extend genre prediction to more categories and multilabel settings.
+- Compare title features with transformer-based language representations.
+- Test generalization across datasets and publication eras.
+- Explore whether adding book descriptions helps with ambiguous titles.
 
 ## Conclusion
 
-This research demonstrates that literary titles contain measurable
-and computationally useful genre-specific information.
+Book titles contain useful information about genre. In the original experiment, the hybrid classifier reached approximately 79% held-out accuracy, and the separate stricter holdout still showed a genre signal. Title features also modestly improved rating-count prediction beyond basic metadata. Average star ratings describe a separate outcome and were similar across the two genres in this sample.
 
-The selected hybrid classification framework achieves approximately
-79% held-out accuracy while providing insights into the linguistic
-conventions, structural characteristics, and semantic ambiguities
-that influence literary genre prediction.
+## Acknowledgments and data usage
 
-The project contributes to the intersection of natural language
-processing, machine learning, computational linguistics, and
-digital humanities.
+We developed this project as part of undergraduate coursework at New York University in Fall 2026. We acknowledge the researchers responsible for the original Goodreads dataset and the open-source scientific computing community.
 
-## Acknowledgments
-
-This project was developed as part of undergraduate coursework
-at New York University during the Fall 2026 semester.
-
-We acknowledge the researchers responsible for the original
-Goodreads dataset collection and the open-source scientific
-computing community.
-
-## Data Usage and Distribution
-
-Original datasets are not redistributed through this repository.
-Users should consult the original dataset provider's terms before
-obtaining, reproducing, or redistributing the underlying data.
-
----
-
-**Academic Research Project | New York University | Fall 2026**
+The repository provides download instructions for the original datasets. Consult the [UCSD Goodreads Book Graph](https://cseweb.ucsd.edu/~jmcauley/datasets/goodreads.html) for the source and its data usage terms.
