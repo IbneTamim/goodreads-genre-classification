@@ -1,0 +1,81 @@
+genre,period,outcome,feature,n,spearman_rho
+"Mystery, Thriller & Crime",Through 1989,log_count,word_count,1790,-0.00537590055705279
+"Mystery, Thriller & Crime",Through 1989,log_count,characters,1790,0.0077518235078459325
+"Mystery, Thriller & Crime",Through 1989,log_count,mean_word_length,1790,0.05999760139821859
+"Mystery, Thriller & Crime",Through 1989,log_count,has_digit,1790,0.011868361211230364
+"Mystery, Thriller & Crime",Through 1989,log_count,has_punctuation,1790,0.028977677296126464
+"Mystery, Thriller & Crime",Through 1989,average_rating,word_count,742,0.1447138230546452
+"Mystery, Thriller & Crime",Through 1989,average_rating,characters,742,0.14681765369847746
+"Mystery, Thriller & Crime",Through 1989,average_rating,mean_word_length,742,0.005193365641334992
+"Mystery, Thriller & Crime",Through 1989,average_rating,has_digit,742,0.1013522079895324
+"Mystery, Thriller & Crime",Through 1989,average_rating,has_punctuation,742,0.06324852934865677
+"Mystery, Thriller & Crime",1990–99,log_count,word_count,1509,0.04857638123481146
+"Mystery, Thriller & Crime",1990–99,log_count,characters,1509,0.03673668471771109
+"Mystery, Thriller & Crime",1990–99,log_count,mean_word_length,1509,-0.06204287962061269
+"Mystery, Thriller & Crime",1990–99,log_count,has_digit,1509,-0.05854883887048107
+"Mystery, Thriller & Crime",1990–99,log_count,has_punctuation,1509,0.013224705807141135
+"Mystery, Thriller & Crime",1990–99,average_rating,word_count,1205,0.0633567958195551
+"Mystery, Thriller & Crime",1990–99,average_rating,characters,1205,0.06815965143995374
+"Mystery, Thriller & Crime",1990–99,average_rating,mean_word_length,1205,-0.019152971601933744
+"Mystery, Thriller & Crime",1990–99,average_rating,has_digit,1205,0.038391728645796645
+"Mystery, Thriller & Crime",1990–99,average_rating,has_punctuation,1205,0.16720954530979076
+"Mystery, Thriller & Crime",2000–09,log_count,word_count,3998,-0.03240132344458651
+"Mystery, Thriller & Crime",2000–09,log_count,characters,3998,-0.0381741950448971
+"Mystery, Thriller & Crime",2000–09,log_count,mean_word_length,3998,-0.028298634739878963
+"Mystery, Thriller & Crime",2000–09,log_count,has_digit,3998,-0.034945207043315246
+"Mystery, Thriller & Crime",2000–09,log_count,has_punctuation,3998,-0.042282843765522236
+"Mystery, Thriller & Crime",2000–09,average_rating,word_count,3431,-0.006052837402865126
+"Mystery, Thriller & Crime",2000–09,average_rating,characters,3431,-0.008593848294578758
+"Mystery, Thriller & Crime",2000–09,average_rating,mean_word_length,3431,0.007814284357372988
+"Mystery, Thriller & Crime",2000–09,average_rating,has_digit,3431,0.09317193336748592
+"Mystery, Thriller & Crime",2000–09,average_rating,has_punctuation,3431,0.04084145402396212
+"Mystery, Thriller & Crime",2010–17,log_count,word_count,12703,-0.0568446154468731
+"Mystery, Thriller & Crime",2010–17,log_count,characters,12703,-0.0767639011707335
+"Mystery, Thriller & Crime",2010–17,log_count,mean_word_length,12703,-0.03581363680100867
+"Mystery, Thriller & Crime",2010–17,log_count,has_digit,12703,-0.043911212273731466
+"Mystery, Thriller & Crime",2010–17,log_count,has_punctuation,12703,-0.07743584960847608
+"Mystery, Thriller & Crime",2010–17,average_rating,word_count,9251,-0.002553527287005881
+"Mystery, Thriller & Crime",2010–17,average_rating,characters,9251,0.003156732228783664
+"Mystery, Thriller & Crime",2010–17,average_rating,mean_word_length,9251,0.007682230862896583
+"Mystery, Thriller & Crime",2010–17,average_rating,has_digit,9251,0.04516189657035938
+"Mystery, Thriller & Crime",2010–17,average_rating,has_punctuation,9251,0.0005632437153026361
+Romance,Through 1989,log_count,word_count,385,-0.07590058547993829
+Romance,Through 1989,log_count,characters,385,-0.0256614240304053
+Romance,Through 1989,log_count,mean_word_length,385,0.06577893917021646
+Romance,Through 1989,log_count,has_digit,385,0.030151301213378764
+Romance,Through 1989,log_count,has_punctuation,385,-0.050846502978162365
+Romance,Through 1989,average_rating,word_count,228,-0.006886659497579247
+Romance,Through 1989,average_rating,characters,228,-0.05910400110690319
+Romance,Through 1989,average_rating,mean_word_length,228,-0.05555209912535994
+Romance,Through 1989,average_rating,has_digit,228,0.06029437062496607
+Romance,Through 1989,average_rating,has_punctuation,228,0.14923027739732786
+Romance,1990–99,log_count,word_count,484,-0.07555423395749059
+Romance,1990–99,log_count,characters,484,-0.12031704395404536
+Romance,1990–99,log_count,mean_word_length,484,-0.00741920471536531
+Romance,1990–99,log_count,has_digit,484,0.016422129694799538
+Romance,1990–99,log_count,has_punctuation,484,-0.021964782780329352
+Romance,1990–99,average_rating,word_count,373,-0.10123438846289054
+Romance,1990–99,average_rating,characters,373,-0.11738831157286372
+Romance,1990–99,average_rating,mean_word_length,373,0.06028447537616947
+Romance,1990–99,average_rating,has_digit,373,0.02872292156106946
+Romance,1990–99,average_rating,has_punctuation,373,-0.010780546259326155
+Romance,2000–09,log_count,word_count,2864,-0.0006674594764728966
+Romance,2000–09,log_count,characters,2864,-0.01938569337586409
+Romance,2000–09,log_count,mean_word_length,2864,-0.024567120900075675
+Romance,2000–09,log_count,has_digit,2864,0.07825496975687428
+Romance,2000–09,log_count,has_punctuation,2864,-0.04344450885159916
+Romance,2000–09,average_rating,word_count,2506,0.006643374057512702
+Romance,2000–09,average_rating,characters,2506,-0.002814442288086815
+Romance,2000–09,average_rating,mean_word_length,2506,-0.02824002930307956
+Romance,2000–09,average_rating,has_digit,2506,0.20053572909494546
+Romance,2000–09,average_rating,has_punctuation,2506,0.027909319225340602
+Romance,2010–17,log_count,word_count,16267,-0.07674791925784123
+Romance,2010–17,log_count,characters,16267,-0.09671063947584597
+Romance,2010–17,log_count,mean_word_length,16267,-0.023109535669919534
+Romance,2010–17,log_count,has_digit,16267,-0.02434283420874515
+Romance,2010–17,log_count,has_punctuation,16267,-0.06500280105905468
+Romance,2010–17,average_rating,word_count,13245,-0.04712603033664255
+Romance,2010–17,average_rating,characters,13245,-0.0327655191851009
+Romance,2010–17,average_rating,mean_word_length,13245,0.03503287291630067
+Romance,2010–17,average_rating,has_digit,13245,0.0665227305236618
+Romance,2010–17,average_rating,has_punctuation,13245,0.006274328296266884
