@@ -18,4 +18,4 @@ The Hybrid Logistic Regression model was developed for Goodreads title-based gen
 
 ## Reproducing the Model
 
-To train and evaluate the model, run the [final combined notebook](../notebooks/CSCI381_Goodreads_Final_Research_Project_Edited.ipynb). The serialized model file is not included in this repository.
+To train and evaluate the model, run Part I of the [final combined notebook](../notebooks/CSCI381_Goodreads_Final_Research_Project_Edited.ipynb). The serialized model from the original Part I experiment is available as [final_selected_hybrid_model.joblib](final_selected_hybrid_model.joblib).
