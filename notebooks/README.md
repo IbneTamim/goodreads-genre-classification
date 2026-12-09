@@ -4,7 +4,7 @@ This directory contains the computational notebooks for our Goodreads project on
 
 **Final submission:** [CSCI381_Goodreads_Final_Research_Project_Edited.ipynb](CSCI381_Goodreads_Final_Research_Project_Edited.ipynb) contains the combined Part I and Part II analyses, including saved outputs.
 
-The [original Part I notebook](CSCI381_Final_Project_Goodreads_Title_Analysis.ipynb) is kept for reference.
+The [original Part I notebook](CSCI381_Final_Project_Goodreads_Title_Analysis.ipynb) is archived for historical reference and contains a saved feature-alignment error in Section 21.2D. Use the final combined notebook linked above to reproduce the analysis.
 
 ## Notebook Contents
 
